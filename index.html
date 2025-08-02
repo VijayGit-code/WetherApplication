@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+         
+        body {
+            background-image: url( '2964914.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+            /* backdrop-filter: blur(12px); */
+            border-radius: 10px;
+            width: 370px;
+            margin: 100px auto 0;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        .title {
+            padding: 10px 0;
+            font-size: 40px;
+        }
+        .input {
+            margin: 10px 0;
+             
+        }
+        #location-input {
+            /* background-color: whitesmoke;
+            border: 1.5px solid rgba(0, 0, 0, 2); */
+            background-color: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+            outline: none;
+            height: 38px;
+            padding: 8px 10px;
+            width: 60%;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            margin-top: -30px;
+        }
+        #btn {
+            width: 20%;
+            background-color: #e63636;
+            color: whitesmoke;
+            padding: 7px 10px;
+            font-size: 16px;
+            outline: none;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            height: 39px;
+            cursor: pointer;
+            margin-top: -30px;
+        }
+        img {
+            display: block;
+            width: 100px;
+            margin: 0 auto;
+        }
+        .info {
+            color: #d0086c;
+        }
+        .temp{
+            font-size: 50px;
+            font-weight: 600;
+        }
+        #c {
+            font-size: 30px;
+            margin-left: 10px;
+        }
+        #weather-desc {
+            font-size: 25px;
+            padding: 8px;
+            font-weight: 600;
+        }
+        #location {
+            font-size: 20px;
+            font-weight: 400;
+        }
+        h1{
+    margin-top: 120px;
+    margin-bottom: -100px;
+    margin-left: 650px;
+    font-family:"jokerman"; 
+    animation-name: grow;
+    animation-duration: 10s;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+    @keyframes grow{
+      from{
+        text-shadow: 5px 5px 10px red,5px 5px 10px red,5px 5px 10px red,5px 5px 10px red;
+      }
+      to{
+        text-shadow: 0px 0px 10px blue,0px 0px 10px blue,0px 0px 10px blue,0px 0px 10px blue;
+      }
+    }
+    .tempare{
+        font-size:20px ;
+        font-weight: 200;
+        margin-bottom: 15px;
+    }
+    .v{
+        font-size:20px ;
+        font-weight: 200;
+
+    }
+     
+    </style>
+</head>
+<body>
+    
+
+
+    <!-- <h1>22MH1A05A9</h1> -->
+    <div class="container">
+        <div class="title">
+            <p>Weather App</p>
+        </div>
+        <div class="input">
+            <input type="text" id="location-input" placeholder="Enter location">
+            <input type="button" value="Get" id="btn">
+        </div>
+        <div class="info">
+            <div class="tempare"><span id="city">--</span><br>
+                <span id="Date">--</span></div>
+            <img src="https://i.pinimg.com/736x/43/c1/96/43c196d83a02013c43a7685566c15a48.jpg" id="icon">
+            <div class="temp">
+                <span id="temp-value">--</span>
+                <span id="unit">&#176;</span>
+                <span id="c">C</span>
+            </div>
+            <div class="v" id="i2"><span>--</span></div>
+            <div id="weather-desc">--</div>
+            <div id="location">--</div>
+        </div>
+    </div>
+    
+    <script>
+        let inputEle = document.getElementById('location-input');
+        let tempEle = document.getElementById('temp-value');
+        let locEle = document.getElementById('location');
+        let weatherdescEle = document.getElementById('weather-desc');
+        let btnEle = document.getElementById('btn');
+        let icon = document.getElementById('icon');
+        let c = document.getElementById('city');
+        let d = document.getElementById('Date');
+        let i23=document.getElementById('i2')
+
+        const apikey = 'd23afabaa2ff68a00c219fbada7b90a5';
+
+        btnEle.onclick = function () {
+            let loc = inputEle.value.trim();
+
+            if (loc === "") {
+                alert("Please enter a location");
+                return;
+            }
+
+            let url = `https://api.weatherstack.com/current?access_key=${apikey}&query=${loc}`;
+
+            fetch(url).then(c=>c.json()).then(data=>{ 
+                let temperature = data.current.temperature;//temperature
+                let iconUrl = data.current.weather_icons[0];//image
+                let weather = data.current.humidity;//humdity
+                let w = data.current.wind_speed;//wind speed
+                let l = data.location.localtime;//date
+                let ll=l.slice(0,10);
+                let cc=data.request.query;//city
+                console.log(cc)
+                let clarity=data.current.weather_descriptions[0];
+                console.log(clarity)
+
+                icon.src = iconUrl;
+                tempEle.textContent = `  ${temperature}`;
+                locEle.textContent = ` Humdity : ${weather}%`;
+                weatherdescEle.textContent = `Wind speed :${w}km/h`;
+                d.textContent = `${ll}`;
+                c.textContent=` ${cc}`;
+                i23.textContent=`${clarity}`
+
+        })
+                .catch(() => {
+                    alert("Enter a valid location");
+                });
+
+            inputEle.value = "";
+        };
+    </script>
+</body>
+</html>
